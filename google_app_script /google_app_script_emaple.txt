@@ -1,0 +1,43 @@
+#Copy paste this on google appscripts to fetcha all the emails
+
+function doGet(e) {
+  var count = parseInt(e?.parameter?.count) || 50;
+  var start = parseInt(e?.parameter?.start) || 0;
+  var query = e?.parameter?.q || "";
+  var full = e?.parameter?.full === "true";
+
+  var threads = GmailApp.search(query, start, count);
+  var results = [];
+
+  for (var i = 0; i < threads.length; i++) {
+    var messages = threads[i].getMessages();
+    var last = messages[messages.length - 1];
+    var bodyText = last.getPlainBody() || "";
+
+    results.push({
+      id: last.getId(),
+      threadId: threads[i].getId(),
+      subject: last.getSubject(),
+      from: last.getFrom(),
+      to: last.getTo(),
+      cc: last.getCc(),
+      date: last.getDate().toISOString(),
+      snippet: bodyText.substring(0, full ? 2000 : 500),
+      isUnread: last.isUnread(),
+      isStarred: last.isStarred(),
+      labels: threads[i].getLabels().map(function(l) { return l.getName(); }),
+      messageCount: messages.length
+    });
+  }
+
+  return ContentService
+    .createTextOutput(JSON.stringify({
+      emails: results,
+      fetchedAt: new Date().toISOString(),
+      start: start,
+      count: count,
+      query: query,
+      hasMore: threads.length === count
+    }))
+    .setMimeType(ContentService.MimeType.JSON);
+}

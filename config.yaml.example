@@ -1,0 +1,20 @@
+apps_script:
+  url: "script_url"
+  batch_size: 50
+  request_delay: 2
+
+database:
+  host: "db hostname"
+  port: port_number
+  name: "db_name"
+  user: "db uname"
+  password: "YOUR_DB_PASSWORD"
+
+ollama:
+  base_url: "http://127.0.0.1:11434"
+  model: "llama3.1:8b"
+  timeout: 120
+
+classification:
+  snippet_length: 2000
+  save_interval: 25

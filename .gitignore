@@ -1,0 +1,19 @@
+# Data files (contain actual emails)
+data/
+
+# Config with credentials
+config.yaml
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
