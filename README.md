@@ -43,7 +43,7 @@ Gmail  -->  Apps Script API  -->  extract.py  -->  raw_emails.json
 
 ```bash
 # 1. Clone and enter the project
-git clone <repo-url> && cd email-pipeline/src
+git clone https://github.com/dkshitij29/email_pipeline.git && cd email-pipeline/src
 
 # 2. Create conda environment
 conda create -n email-pipeline python=3.11 -y
